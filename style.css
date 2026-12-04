@@ -1,0 +1,53 @@
+:root {
+  --gold: #b8860b;
+  --dark: #1f1f1f;
+}
+
+body {
+  font-family: 'Georgia', serif;
+  color: var(--dark);
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+}
+
+.navbar-brand {
+  color: var(--gold) !important;
+  font-weight: 600;
+}
+
+.btn-gold {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: #fff;
+}
+
+.btn-gold:hover {
+  background-color: #946b09;
+  border-color: #946b09;
+  color: #fff;
+}
+
+.hero {
+  background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+              url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1600&q=80') center/cover;
+  color: #fff;
+}
+
+.service-card {
+  border-top: 4px solid var(--gold);
+  transition: transform 0.2s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+}
+
+.page-header {
+  background-color: #f8f5ee;
+}
+
+footer {
+  background-color: var(--dark) !important;
+}
