@@ -116,5 +116,33 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    const formatRupees = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+
+    async function loadPrices() {
+      const status = document.getElementById('priceStatus');
+      try {
+        const res = await fetch('/api/prices');
+        if (!res.ok) throw new Error('Request failed');
+        const d = await res.json();
+
+        document.getElementById('g24-1').textContent = formatRupees(d.gold.k24.perGram);
+        document.getElementById('g24-10').textContent = formatRupees(d.gold.k24.perTenGram);
+        document.getElementById('g22-1').textContent = formatRupees(d.gold.k22.perGram);
+        document.getElementById('g22-10').textContent = formatRupees(d.gold.k22.perTenGram);
+        document.getElementById('s-1').textContent = formatRupees(d.silver.perGram);
+        document.getElementById('s-10').textContent = formatRupees(d.silver.perTenGram);
+
+        const time = new Date(d.updated).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+        status.textContent = 'Indicative rates, updated ' + time + '. Final prices are confirmed at the shop, and GST and making charges are extra.';
+      } catch (err) {
+        status.textContent = "Live rates are unavailable right now. Please call the shop for today's prices.";
+      }
+    }
+
+    loadPrices();
+  </script>
+  
 </body>
 </html>
